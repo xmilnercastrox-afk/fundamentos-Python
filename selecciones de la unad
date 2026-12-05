@@ -1,0 +1,70 @@
+"""
+Fase 5 - Evaluación Final POA
+Problema 2: Aplicación de promociones a un menú de restaurante
+Grupo: 213022B_2204
+Estudiante: José Miller Castro
+
+Regla de negocio:
+- Descuento del 15 % si el producto pertenece a la categoría "Bebidas"
+  y su precio base es mayor a $10.000 COP.
+- En los demás casos se conserva el precio base.
+"""
+
+DESCUENTO = 0.15
+CATEGORIA_OBJETIVO = "Bebidas"
+UMBRAL = 10000
+
+# Matriz: [código, nombre del producto, categoría, precio base]
+menu = [
+    ["P001", "Hamburguesa clásica", "Comidas", 18000],
+    ["P002", "Pizza personal", "Comidas", 25000],
+    ["P003", "Limonada natural", "Bebidas", 12000],
+    ["P004", "Café americano", "Bebidas", 8000],
+    ["P005", "Ensalada de la casa", "Comidas", 14000],
+    ["P006", "Jugo natural", "Bebidas", 15000]
+]
+
+def calcular_precio_final(categoria, precio_base):
+    """Calcula el precio final según la categoría y el umbral."""
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL:
+        return round(precio_base * (1 - DESCUENTO), 2)
+    return precio_base
+
+def mostrar_menu():
+    """Recorre la matriz y presenta el informe de precios."""
+    print("=" * 78)
+    print("             MENÚ DEL RESTAURANTE - PROMOCIÓN DEL 15 %")
+    print("=" * 78)
+    print(f"{'Código':<8}{'Producto':<27}{'Categoría':<13}{'Precio base':>14}{'Precio final':>16}")
+    print("-" * 78)
+
+    for producto in menu:
+        codigo, nombre, categoria, precio_base = producto
+        precio_final = calcular_precio_final(categoria, precio_base)
+        print(f"{codigo:<8}{nombre:<27}{categoria:<13}"
+              f"${precio_base:>12,.0f}${precio_final:>14,.0f}")
+
+    print("-" * 78)
+    print("Condición: Bebidas con precio base mayor a $10.000 COP.")
+    print("Descuento aplicado: 15 %.")
+    print("=" * 78)
+
+def ejecutar_pruebas():
+    """Comprueba casos que reciben y que no reciben descuento."""
+    casos = [
+        ("Bebidas", 12000, 10200),  # Cumple ambas condiciones
+        ("Bebidas", 8000, 8000),    # No supera el umbral
+        ("Comidas", 18000, 18000), # No pertenece a la categoría objetivo
+        ("Bebidas", 10000, 10000)  # Igual al umbral: no es mayor
+    ]
+
+    print("\nPRUEBAS DE FUNCIONAMIENTO")
+    for categoria, base, esperado in casos:
+        obtenido = calcular_precio_final(categoria, base)
+        estado = "CORRECTA" if obtenido == esperado else "REVISAR"
+        print(f"{categoria}, ${base:,.0f} -> ${obtenido:,.0f} "
+              f"(esperado: ${esperado:,.0f}) [{estado}]")
+
+if __name__ == "__main__":
+    mostrar_menu()
+    ejecutar_pruebas()
